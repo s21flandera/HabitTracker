@@ -21,7 +21,7 @@ data class HabitEntry(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val habitId: Long,
-    val date: String,          // ISO: "2026-12-01"
+    val date: String,
     val isDone: Boolean,
     val value: Double? = null
 )

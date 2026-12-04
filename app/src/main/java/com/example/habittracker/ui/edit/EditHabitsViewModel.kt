@@ -3,6 +3,7 @@ package com.example.habittracker.ui.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.habittracker.data.Category
 import com.example.habittracker.data.Habit
 import com.example.habittracker.data.HabitRepository
 import com.example.habittracker.data.HabitType
@@ -22,14 +23,27 @@ class EditHabitsViewModel(
             initialValue = emptyList()
         )
 
-    fun addHabit(name: String, type: HabitType, unit: String?) {
+    val categories: StateFlow<List<Category>> = repository.observeCategories()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
+        )
+
+    fun addHabit(
+        name: String,
+        type: HabitType,
+        unit: String?,
+        categoryId: Long?
+    ) {
         if (name.isBlank()) return
         viewModelScope.launch {
             repository.addHabit(
                 Habit(
                     name = name.trim(),
                     type = type,
-                    unit = if (type == HabitType.NUMBER) unit else null
+                    unit = if (type == HabitType.NUMBER) unit else null,
+                    categoryId = categoryId
                 )
             )
         }

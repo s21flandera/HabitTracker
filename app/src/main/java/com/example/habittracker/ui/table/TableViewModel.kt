@@ -3,6 +3,7 @@ package com.example.habittracker.ui.table
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.habittracker.data.Category
 import com.example.habittracker.data.Habit
 import com.example.habittracker.data.HabitEntry
 import com.example.habittracker.data.HabitRepository
@@ -18,6 +19,7 @@ import java.time.LocalDate
 import kotlinx.coroutines.launch
 
 data class TableUiState(
+    val categories: List<Category> = emptyList(),
     val canGoNext: Boolean = false,
     val weekStart: String = "",
     val weekEnd: String = "",
@@ -43,21 +45,23 @@ class TableViewModel(
     val uiState: StateFlow<TableUiState> = combine(
         weekOffset,
         repository.observeHabits(),
+        repository.observeCategories(),
         weekOffset.flatMapLatest { offset ->
             val start = mondayOf(today.plusWeeks(offset.toLong()))
             val end = start.plusDays(6)
             repository.observeEntriesBetween(start.toString(), end.toString())
         }
-    ) { offset, habits, entries ->
+    ) { offset, habits, categories, entries ->
         val start = mondayOf(today.plusWeeks(offset.toLong()))
         val dates = (0L..6L).map { start.plusDays(it) }
         TableUiState(
-            canGoNext = offset < 0,
             weekStart = start.toString(),
             weekEnd = start.plusDays(6).toString(),
             dates = dates,
             habits = habits,
+            categories = categories,
             entriesByHabitAndDate = entries.associateBy { it.habitId to it.date },
+            canGoNext = offset < 0,
             isLoading = false
         )
     }.stateIn(

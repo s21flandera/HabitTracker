@@ -16,6 +16,9 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE dueDate BETWEEN :from AND :to")
     fun observeBetween(from: String, to: String): Flow<List<Task>>
 
+    @Query("SELECT * FROM tasks WHERE dueDate IS NOT NULL AND isDone = 0 ORDER BY dueDate ASC")
+    fun observeScheduled(): Flow<List<Task>>
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(task: Task): Long
 

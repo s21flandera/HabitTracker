@@ -3,6 +3,7 @@ package com.example.habittracker.ui.main
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.habittracker.data.Category
 import com.example.habittracker.data.Habit
 import com.example.habittracker.data.HabitEntry
 import com.example.habittracker.data.HabitRepository
@@ -20,7 +21,8 @@ data class MainUiState(
     val date: String = LocalDate.now().toString(),
     val habits: List<Habit> = emptyList(),
     val entriesByHabitId: Map<Long, HabitEntry> = emptyMap(),
-    val isLoading: Boolean = true
+    val isLoading: Boolean = true,
+    val categories: List<Category> = emptyList()
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -33,11 +35,13 @@ class MainViewModel(
     val uiState: StateFlow<MainUiState> = combine(
         currentDate,
         repository.observeHabits(),
+        repository.observeCategories(),
         currentDate.flatMapLatest { date -> repository.observeEntriesForDate(date) }
-    ) { date, habits, entries ->
+    ) { date, habits, categories, entries ->
         MainUiState(
             date = date,
             habits = habits,
+            categories = categories,
             entriesByHabitId = entries.associateBy { it.habitId },
             isLoading = false
         )
