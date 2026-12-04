@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Habit Tracker</string>
+    <string name="tab_main">Daily</string>
+    <string name="tab_table">Table</string>
+    <string name="edit_habits">Edit habits</string>
+    <string name="add_habit">Add habit</string>
+    <string name="habit_name">Habit name</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="type_checkbox">Checkbox only</string>
+    <string name="type_number">With number</string>
+    <string name="unit_km">km</string>
+    <string name="unit_min">min</string>
+    <string name="unit_h">h</string>
+    <string name="enter_number">Enter value</string>
+    <string name="uncheck_or_edit">Uncheck or edit value?</string>
+    <string name="uncheck">Uncheck</string>
+    <string name="edit_value">Edit value</string>
+    <string name="previous_week">Previous week</string>
+    <string name="next_week">Next week</string>
+    <string name="no_habits_yet">No habits yet. Tap \"Edit habits\" to add some.</string>
+</resources>
